@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #03045e;
+
+  /* Daymark Color Palette */
+  --dm-navy: #03045e;
+  --dm-ocean: #023e8a;
+  --dm-primary: #0077b6;
+  --dm-secondary: #0096c7;
+  --dm-cyan: #00b4d8;
+  --dm-sky: #48cae4;
+  --dm-soft-sky: #90e0ef;
+  --dm-ice: #ade8f4;
+  --dm-pale-ice: #caf0f8;
+
+  --border: #ade8f4;
+  --muted: #f9fafb;
+  --muted-foreground: #4b5563;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --warning: #ca8a04;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--dm-primary);
+  --color-primary-hover: var(--dm-ocean);
+  --color-secondary: var(--dm-secondary);
+  --color-accent: var(--dm-cyan);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-dm-navy: var(--dm-navy);
+  --color-dm-ocean: var(--dm-ocean);
+  --color-dm-primary: var(--dm-primary);
+  --color-dm-secondary: var(--dm-secondary);
+  --color-dm-cyan: var(--dm-cyan);
+  --color-dm-sky: var(--dm-sky);
+  --color-dm-soft-sky: var(--dm-soft-sky);
+  --color-dm-ice: var(--dm-ice);
+  --color-dm-pale-ice: var(--dm-pale-ice);
+
+  /*
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-fraunces);
+  --font-mono: var(--font-geist-mono);
+  */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    /* font-family: var(--font-dm-sans), Arial, Helvetica, sans-serif; */
+    font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    /* font-family: var(--font-fraunces), Georgia, serif; */
+    font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  }
+}
