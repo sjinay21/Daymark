@@ -6,12 +6,7 @@ import AutorenewIcon from "@mui/icons-material/Autorenew";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 
 export default function StatsCards({ stats }) {
-  const safeStats = stats || {
-    total: 0,
-    pending: 0,
-    inProgress: 0,
-    completed: 0,
-  };
+  const safeStats = stats || { total: 0, pending: 0, inProgress: 0, completed: 0};
 
   const cards = [
     {
@@ -56,16 +51,10 @@ export default function StatsCards({ stats }) {
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-semibold text-gray-500">
-                    {card.label}
-                  </p>
-                  <p className="mt-2 text-3xl font-bold text-[#03045E]">
-                    {card.value}
-                  </p>
+                  <p className="text-xs font-semibold text-gray-500">{card.label}</p>
+                  <p className="mt-2 text-3xl font-bold text-[#03045E]">{card.value}</p>
                 </div>
-                <div
-                  className={`flex h-11 w-11 items-center justify-center rounded-md ${card.iconBox}`}
-                >
+                <div className={`flex h-11 w-11 items-center justify-center rounded-md ${card.iconBox}`}>
                   <Icon />
                 </div>
               </div>

@@ -20,18 +20,11 @@ export function formatDueDate(dateValue) {
     return "No due date";
   }
 
-  /*
-  const parsed = new Date(`${dateValue}T00:00:00`);
-  */
   const dateOnly = toDateInputValue(dateValue);
   const parsed = dateOnly ? new Date(`${dateOnly}T00:00:00`) : new Date(dateValue);
   if (Number.isNaN(parsed.getTime())) {
     return String(dateValue);
   }
 
-  return parsed.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  return parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", });
 }

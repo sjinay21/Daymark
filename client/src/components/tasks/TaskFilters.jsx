@@ -43,11 +43,7 @@ export default function TaskFilters({
             ariaLabel="Search tasks by title"
           />
           {searchQuery && (
-            <Button
-              variant="inputClear"
-              onClick={() => onSearchChange("")}
-              ariaLabel="Clear search"
-            >
+            <Button variant="inputClear" onClick={() => onSearchChange("")} ariaLabel="Clear search">
               <ClearIcon fontSize="small" />
             </Button>
           )}
@@ -61,11 +57,7 @@ export default function TaskFilters({
             ariaLabel="Filter by status"
           >
             <option value="All">All Statuses</option>
-            {TASK_STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {status}
-              </option>
-            ))}
+            {TASK_STATUSES.map((status) => (<option key={status} value={status}> {status} </option>))}
           </Select>
 
           <Select
@@ -76,19 +68,13 @@ export default function TaskFilters({
           >
             <option value="All">All Priorities</option>
             {TASK_PRIORITIES.map((priority) => (
-              <option key={priority} value={priority}>
-                {priority} Priority
-              </option>
+              <option key={priority} value={priority}>{priority} Priority</option>
             ))}
           </Select>
         </div>
 
         {hasActiveFilters && (
-          <Button
-            variant="outline"
-            onClick={onReset}
-            className="w-full md:w-auto shrink-0"
-          >
+          <Button variant="outline" onClick={onReset} className="w-full md:w-auto shrink-0">
             Reset
           </Button>
         )}

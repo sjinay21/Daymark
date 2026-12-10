@@ -56,12 +56,7 @@ export const updateNameSchema = Yup.object({
     .required("Name is required"),
 });
 
-export const updateEmailSchema = Yup.object({
-  email: Yup.string()
-    .trim()
-    .email("Invalid email address")
-    .required("Email is required"),
-});
+export const updateEmailSchema = Yup.object({ email: Yup.string() .trim() .email("Invalid email address") .required("Email is required")});
 
 export const updatePasswordSchema = Yup.object({
   currentPassword: Yup.string()

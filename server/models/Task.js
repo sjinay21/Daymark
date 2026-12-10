@@ -9,16 +9,7 @@ const taskSchema = new mongoose.Schema(
       minlength: [2, "Task title must be at least 2 characters"],
       maxlength: [120, "Task title cannot exceed 120 characters"],
     },
-    /*
-    // OLD IMPLEMENTATION - Description was optional with trim and empty default
-    description: {
-      type: String,
-      trim: true,
-      maxlength: [500, "Description cannot exceed 500 characters"],
-      default: "",
-    },
-    */
-    // Replaced: description is now required and preserves original formatting
+
     description: {
       type: String,
       required: [true, "Description is required"],
@@ -26,16 +17,10 @@ const taskSchema = new mongoose.Schema(
     },
     priority: {
       type: String,
-      enum: {
-        values: ["Low", "Medium", "High"],
-        message: "Priority must be Low, Medium, or High",
-      },
+      enum: { values: ["Low", "Medium", "High"], message: "Priority must be Low, Medium, or High"},
       default: "Medium",
     },
-    dueDate: {
-      type: Date,
-      default: null,
-    },
+    dueDate: { type: Date, default: null},
     status: {
       type: String,
       enum: {
@@ -51,13 +36,7 @@ const taskSchema = new mongoose.Schema(
       index: true,
     },
   },
-  /*
-  // OLD IMPLEMENTATION - Default Mongoose serialization returned _id
-  {
-    timestamps: true,
-  }
-  */
-  // Replaced: serialize _id as id in JSON/object responses while keeping _id in MongoDB
+
   {
     timestamps: true,
     toJSON: {
@@ -85,7 +64,6 @@ const taskSchema = new mongoose.Schema(
   }
 );
 
-// Helpful indexes for user-specific filtering and sorting
 taskSchema.index({ user: 1, status: 1 });
 taskSchema.index({ user: 1, priority: 1 });
 taskSchema.index({ user: 1, createdAt: -1 });

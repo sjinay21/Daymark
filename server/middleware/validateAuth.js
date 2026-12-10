@@ -37,9 +37,4 @@ function validateUpdatePassword(req, res, next) {
   next();
 }
 
-export {
-  validateRegister,
-  validateLogin,
-  validateUpdateProfile,
-  validateUpdatePassword,
-};
+export { validateRegister, validateLogin, validateUpdateProfile, validateUpdatePassword };

@@ -24,13 +24,7 @@ const userSchema = new mongoose.Schema(
       select: false,
     },
   },
-  /*
-  // OLD IMPLEMENTATION - Default Mongoose serialization returned _id
-  {
-    timestamps: true,
-  }
-  */
-  // Replaced: serialize _id as id in JSON/object responses while keeping _id in MongoDB
+
   {
     timestamps: true,
     toJSON: {

@@ -10,11 +10,11 @@ import Badge from "@/components/ui/Badge";
 export default function TaskList({ tasks, onEdit, onDelete }) {
   return (
     <div>
-      {/* Tablet Landscape & Desktop Table */}
+
       <div className="hidden overflow-x-auto rounded-lg border border-gray-200 bg-white md:block">
         <table className="w-full border-collapse text-left">
           <thead>
-            {/* <tr className="border-b border-gray-200 bg-[#CAF0F8]/35 text-xs font-semibold text-[#03045E]"> */}
+
             <tr className="border-b border-gray-200 bg-[#CAF0F8]/35 text-sm font-semibold text-[#03045E] sm:text-base">
               <th className="px-4 py-3.5">Task</th>
               <th className="px-4 py-3.5">Priority</th>
@@ -29,9 +29,7 @@ export default function TaskList({ tasks, onEdit, onDelete }) {
                 <td className="max-w-md px-4 py-3.5 align-top">
                   <p className="font-semibold text-[#03045E]">{task.title}</p>
                   {task.description && (
-                    <p className="mt-1 text-xs text-gray-600">
-                      {task.description}
-                    </p>
+                    <p className="mt-1 text-xs text-gray-600">{task.description}</p>
                   )}
                 </td>
                 <td className="px-4 py-3.5 align-top whitespace-nowrap">
@@ -72,8 +70,6 @@ export default function TaskList({ tasks, onEdit, onDelete }) {
         </table>
       </div>
 
-      {/* Mobile & Small Tablet Cards */}
-      {/* <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:hidden"> */}
       <div className="grid grid-cols-1 gap-3 md:hidden">
         {tasks.map((task) => (
           <article
@@ -82,16 +78,12 @@ export default function TaskList({ tasks, onEdit, onDelete }) {
           >
             <div>
               <div className="flex items-start justify-between gap-2">
-                <h3 className="text-sm font-semibold text-[#03045E]">
-                  {task.title}
-                </h3>
+                <h3 className="text-sm font-semibold text-[#03045E]">{task.title}</h3>
                 <Badge variant={task.status}>{task.status}</Badge>
               </div>
 
               {task.description && (
-                <p className="mt-1.5 text-xs text-gray-600">
-                  {task.description}
-                </p>
+                <p className="mt-1.5 text-xs text-gray-600">{task.description}</p>
               )}
             </div>
 

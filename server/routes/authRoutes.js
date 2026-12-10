@@ -14,17 +14,7 @@ router.post("/register", validateRegister, authController.register);
 router.post("/login", validateLogin, authController.login);
 router.post("/logout", authController.logout);
 router.get("/me", authMiddleware, authController.getCurrentUser);
-router.put(
-  "/profile",
-  authMiddleware,
-  validateUpdateProfile,
-  authController.updateProfile
-);
-router.put(
-  "/password",
-  authMiddleware,
-  validateUpdatePassword,
-  authController.updatePassword
-);
+router.put("/profile", authMiddleware, validateUpdateProfile, authController.updateProfile);
+router.put("/password", authMiddleware, validateUpdatePassword, authController.updatePassword);
 
 export default router;

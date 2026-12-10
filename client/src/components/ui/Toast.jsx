@@ -2,7 +2,6 @@
 
 import { Toaster, toast } from "react-hot-toast";
 
-// Centralized message dictionary
 export const TOAST_MESSAGES = {
   LOGIN_SUCCESS: "Welcome back!",
   LOGIN_ERROR: "Invalid email or password",
@@ -29,7 +28,6 @@ export const TOAST_MESSAGES = {
   NETWORK_ERROR: "Something went wrong",
 };
 
-// Custom Toaster component with centralized styling
 export function CustomToaster() {
   return (
     <Toaster
@@ -43,46 +41,20 @@ export function CustomToaster() {
           zIndex: 999999,
           color: "#ffffff",
         },
-        success: {
-          style: {
-            background: "#16a34a",
-          },
-          iconTheme: {
-            primary: "#ffffff",
-            secondary: "#16a34a",
-          },
-        },
-        error: {
-          style: {
-            background: "#ef4444",
-          },
-          iconTheme: {
-            primary: "#ffffff",
-            secondary: "#ef4444",
-          },
-        },
+        success: { style: { background: "#16a34a", }, iconTheme: { primary: "#ffffff", secondary: "#16a34a", }},
+        error: { style: { background: "#ef4444", }, iconTheme: { primary: "#ffffff", secondary: "#ef4444", }},
       }}
     />
   );
 }
 
-export const showSuccessToast = (message) => {
-  toast.success(message);
-};
+export const showSuccessToast = (message) => { toast.success(message); };
 
-export const showErrorToast = (message) => {
-  toast.error(message);
-};
+export const showErrorToast = (message) => { toast.error(message); };
 
 export const showDeleteToast = (message) => {
   toast.success(message, {
-    style: {
-      background: "#ef4444",
-      color: "#ffffff",
-    },
-    iconTheme: {
-      primary: "#ffffff",
-      secondary: "#ef4444",
-    },
+    style: { background: "#ef4444", color: "#ffffff"},
+    iconTheme: { primary: "#ffffff", secondary: "#ef4444"},
   });
 };

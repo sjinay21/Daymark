@@ -9,9 +9,7 @@ async function connectDB() {
 
   try {
     const conn = await mongoose.connect(mongoUri);
-    console.log(
-      `MongoDB connected: ${conn.connection.host}/${conn.connection.name}`
-    );
+    console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
     return conn;
   } catch (error) {
     console.error("MongoDB connection failed:", error.message);

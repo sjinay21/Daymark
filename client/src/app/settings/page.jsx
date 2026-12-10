@@ -8,23 +8,16 @@ import DashboardNavbar from "@/components/layout/DashboardNavbar";
 import Footer from "@/components/layout/Footer";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
-// import LoadingSpinner from "@/components/ui/LoadingSpinner";
+
 import Loader from "@/components/ui/Loader";
-import {
-  showErrorToast,
-  showSuccessToast,
-  TOAST_MESSAGES,
-} from "@/components/ui/Toast";
+import { showErrorToast, showSuccessToast, TOAST_MESSAGES, } from "@/components/ui/Toast";
 import {
   updateEmailSchema,
   updateNameSchema,
   updatePasswordSchema,
 } from "@/components/schema/validation";
 import { ROUTES, useAppNavigation } from "@/hooks/useNavigation";
-/*
-import { MOCK_USER } from "@/lib/mockData";
-import { clearAuthSession } from "@/services/authService";
-*/
+
 import {
   getCurrentUser,
   logoutUser as logoutUserRequest,
@@ -35,40 +28,21 @@ import {
 export default function SettingsPage() {
   const { goToLogin } = useAppNavigation();
 
-  /*
-  const [user, setUser] = useState(MOCK_USER);
-
-  // Name form state
-  const [name, setName] = useState(MOCK_USER.name);
-  const [nameErrors, setNameErrors] = useState({});
-  const [nameMessage, setNameMessage] = useState("");
-  const [nameSuccess, setNameSuccess] = useState(false);
-
-  // Email form state
-  const [email, setEmail] = useState(MOCK_USER.email);
-  const [emailErrors, setEmailErrors] = useState({});
-  const [emailMessage, setEmailMessage] = useState("");
-  const [emailSuccess, setEmailSuccess] = useState(false);
-  */
-
   const [user, setUser] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
 
-  // Name form state
   const [name, setName] = useState("");
   const [nameErrors, setNameErrors] = useState({});
   const [nameMessage, setNameMessage] = useState("");
   const [nameSuccess, setNameSuccess] = useState(false);
   const [savingName, setSavingName] = useState(false);
 
-  // Email form state
   const [email, setEmail] = useState("");
   const [emailErrors, setEmailErrors] = useState({});
   const [emailMessage, setEmailMessage] = useState("");
   const [emailSuccess, setEmailSuccess] = useState(false);
   const [savingEmail, setSavingEmail] = useState(false);
 
-  // Password form state
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -104,114 +78,12 @@ export default function SettingsPage() {
     loadUserSession();
   }, []);
 
-  /*
-  // OLD PREVIEW HANDLERS - Replaced with backend API calls in Phase 5
   async function handleUpdateName(event) {
     event.preventDefault();
     setNameMessage("");
 
     try {
-      const validData = await updateNameSchema.validate(
-        { name },
-        { abortEarly: false }
-      );
-      setNameErrors({});
-      setUser({ ...user, name: validData.name });
-      setNameSuccess(true);
-      setNameMessage("Name updated in preview.");
-    } catch (error) {
-      if (error.inner) {
-        const newErrors = {};
-        for (let i = 0; i < error.inner.length; i++) {
-          const err = error.inner[i];
-          if (!newErrors[err.path]) {
-            newErrors[err.path] = err.message;
-          }
-        }
-        setNameErrors(newErrors);
-      } else {
-        setNameSuccess(false);
-        setNameMessage("Something went wrong");
-      }
-    }
-  }
-
-  async function handleUpdateEmail(event) {
-    event.preventDefault();
-    setEmailMessage("");
-
-    try {
-      const validData = await updateEmailSchema.validate(
-        { email },
-        { abortEarly: false }
-      );
-      setEmailErrors({});
-      setUser({ ...user, email: validData.email });
-      setEmailSuccess(true);
-      setEmailMessage("Email updated in preview.");
-    } catch (error) {
-      if (error.inner) {
-        const newErrors = {};
-        for (let i = 0; i < error.inner.length; i++) {
-          const err = error.inner[i];
-          if (!newErrors[err.path]) {
-            newErrors[err.path] = err.message;
-          }
-        }
-        setEmailErrors(newErrors);
-      } else {
-        setEmailSuccess(false);
-        setEmailMessage("Something went wrong");
-      }
-    }
-  }
-
-  async function handleUpdatePassword(event) {
-    event.preventDefault();
-    setPasswordMessage("");
-
-    const formData = { currentPassword, newPassword, confirmPassword };
-
-    try {
-      await updatePasswordSchema.validate(formData, { abortEarly: false });
-      setPasswordErrors({});
-      setCurrentPassword("");
-      setNewPassword("");
-      setConfirmPassword("");
-      setPasswordSuccess(true);
-      setPasswordMessage("Password updated in preview.");
-    } catch (error) {
-      if (error.inner) {
-        const newErrors = {};
-        for (let i = 0; i < error.inner.length; i++) {
-          const err = error.inner[i];
-          if (!newErrors[err.path]) {
-            newErrors[err.path] = err.message;
-          }
-        }
-        setPasswordErrors(newErrors);
-      } else {
-        setPasswordSuccess(false);
-        setPasswordMessage("Something went wrong");
-      }
-    }
-  }
-
-  function logoutUser() {
-    clearAuthSession();
-    goToLogin();
-  }
-  */
-
-  async function handleUpdateName(event) {
-    event.preventDefault();
-    setNameMessage("");
-
-    try {
-      const validData = await updateNameSchema.validate(
-        { name },
-        { abortEarly: false }
-      );
+      const validData = await updateNameSchema.validate({ name }, { abortEarly: false });
       setNameErrors({});
       setSavingName(true);
 
@@ -258,10 +130,7 @@ export default function SettingsPage() {
     setEmailMessage("");
 
     try {
-      const validData = await updateEmailSchema.validate(
-        { email },
-        { abortEarly: false }
-      );
+      const validData = await updateEmailSchema.validate({ email }, { abortEarly: false });
       setEmailErrors({});
       setSavingEmail(true);
 
@@ -314,10 +183,7 @@ export default function SettingsPage() {
       setPasswordErrors({});
       setSavingPassword(true);
 
-      const response = await updatePassword({
-        currentPassword,
-        newPassword,
-      });
+      const response = await updatePassword({ currentPassword, newPassword, });
       const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
@@ -369,8 +235,7 @@ export default function SettingsPage() {
   if (checkingAuth) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-        {/* <LoadingSpinner message="Loading account settings..." /> */}
-        {/* <Loader message="Loading account settings..." /> */}
+
         <Loader message="Loading settings..." />
       </div>
     );
@@ -379,18 +244,12 @@ export default function SettingsPage() {
   return (
     <div className="flex min-h-screen flex-col justify-between bg-gray-50">
       <div>
-        <DashboardNavbar
-          user={user}
-          activeRoute={ROUTES.SETTINGS}
-          onLogout={logoutUser}
-        />
+        <DashboardNavbar user={user} activeRoute={ROUTES.SETTINGS} onLogout={logoutUser} />
 
         <main className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold text-[#03045E]">
-                Account Settings
-              </h1>
+              <h1 className="text-2xl font-bold text-[#03045E]">Account Settings</h1>
               <p className="mt-1 text-sm text-gray-600">
                 Update your profile name, email address, and account password.
               </p>
@@ -404,20 +263,14 @@ export default function SettingsPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {/* Update Name */}
+
             <section className="rounded-lg border border-gray-200 bg-white p-6">
-              <h2 className="text-base font-semibold text-[#03045E]">
-                Change Name
-              </h2>
+              <h2 className="text-base font-semibold text-[#03045E]">Change Name</h2>
               <p className="mt-1 text-xs text-gray-600">
                 Update the display name shown in your dashboard.
               </p>
 
-              <form
-                onSubmit={handleUpdateName}
-                className="mt-4 space-y-4"
-                noValidate
-              >
+              <form onSubmit={handleUpdateName} className="mt-4 space-y-4" noValidate>
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-[#03045E]">
                     Full Name <span className="text-red-600">*</span>
@@ -430,9 +283,7 @@ export default function SettingsPage() {
                     placeholder="Enter your name"
                   />
                   {nameErrors.name && (
-                    <p className="mt-1 text-xs text-red-600">
-                      {nameErrors.name}
-                    </p>
+                    <p className="mt-1 text-xs text-red-600">{nameErrors.name}</p>
                   )}
                 </div>
 
@@ -441,31 +292,20 @@ export default function SettingsPage() {
                 </Button>
 
                 {nameMessage && (
-                  <p
-                    className={`text-sm ${
-                      nameSuccess ? "text-green-600" : "text-red-600"
-                    }`}
-                  >
+                  <p className={`text-sm ${ nameSuccess ? "text-green-600" : "text-red-600" }`}>
                     {nameMessage}
                   </p>
                 )}
               </form>
             </section>
 
-            {/* Update Email */}
             <section className="rounded-lg border border-gray-200 bg-white p-6">
-              <h2 className="text-base font-semibold text-[#03045E]">
-                Change Email
-              </h2>
+              <h2 className="text-base font-semibold text-[#03045E]">Change Email</h2>
               <p className="mt-1 text-xs text-gray-600">
                 Update the email address associated with your account.
               </p>
 
-              <form
-                onSubmit={handleUpdateEmail}
-                className="mt-4 space-y-4"
-                noValidate
-              >
+              <form onSubmit={handleUpdateEmail} className="mt-4 space-y-4" noValidate>
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-[#03045E]">
                     Email Address <span className="text-red-600">*</span>
@@ -478,9 +318,7 @@ export default function SettingsPage() {
                     placeholder="Enter your email"
                   />
                   {emailErrors.email && (
-                    <p className="mt-1 text-xs text-red-600">
-                      {emailErrors.email}
-                    </p>
+                    <p className="mt-1 text-xs text-red-600">{emailErrors.email}</p>
                   )}
                 </div>
 
@@ -489,11 +327,7 @@ export default function SettingsPage() {
                 </Button>
 
                 {emailMessage && (
-                  <p
-                    className={`text-sm ${
-                      emailSuccess ? "text-green-600" : "text-red-600"
-                    }`}
-                  >
+                  <p className={`text-sm ${ emailSuccess ? "text-green-600" : "text-red-600" }`}>
                     {emailMessage}
                   </p>
                 )}
@@ -501,20 +335,13 @@ export default function SettingsPage() {
             </section>
           </div>
 
-          {/* Update Password */}
           <section className="rounded-lg border border-gray-200 bg-white p-6">
-            <h2 className="text-base font-semibold text-[#03045E]">
-              Change Password
-            </h2>
+            <h2 className="text-base font-semibold text-[#03045E]">Change Password</h2>
             <p className="mt-1 text-xs text-gray-600">
               Use at least 6 characters for your new password.
             </p>
 
-            <form
-              onSubmit={handleUpdatePassword}
-              className="mt-4 space-y-4"
-              noValidate
-            >
+            <form onSubmit={handleUpdatePassword} className="mt-4 space-y-4" noValidate>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-[#03045E]">
@@ -549,9 +376,7 @@ export default function SettingsPage() {
                     </Button>
                   </div>
                   {passwordErrors.currentPassword && (
-                    <p className="mt-1 text-xs text-red-600">
-                      {passwordErrors.currentPassword}
-                    </p>
+                    <p className="mt-1 text-xs text-red-600">{passwordErrors.currentPassword}</p>
                   )}
                 </div>
 
@@ -584,9 +409,7 @@ export default function SettingsPage() {
                     </Button>
                   </div>
                   {passwordErrors.newPassword && (
-                    <p className="mt-1 text-xs text-red-600">
-                      {passwordErrors.newPassword}
-                    </p>
+                    <p className="mt-1 text-xs text-red-600">{passwordErrors.newPassword}</p>
                   )}
                 </div>
 
@@ -623,9 +446,7 @@ export default function SettingsPage() {
                     </Button>
                   </div>
                   {passwordErrors.confirmPassword && (
-                    <p className="mt-1 text-xs text-red-600">
-                      {passwordErrors.confirmPassword}
-                    </p>
+                    <p className="mt-1 text-xs text-red-600">{passwordErrors.confirmPassword}</p>
                   )}
                 </div>
               </div>
@@ -635,11 +456,7 @@ export default function SettingsPage() {
               </Button>
 
               {passwordMessage && (
-                <p
-                  className={`text-sm ${
-                    passwordSuccess ? "text-green-600" : "text-red-600"
-                  }`}
-                >
+                <p className={`text-sm ${ passwordSuccess ? "text-green-600" : "text-red-600" }`}>
                   {passwordMessage}
                 </p>
               )}

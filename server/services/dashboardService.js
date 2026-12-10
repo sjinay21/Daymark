@@ -8,12 +8,7 @@ async function getStats(userId) {
     Task.countDocuments({ user: userId, status: "Completed" }),
   ]);
 
-  return {
-    total,
-    pending,
-    inProgress,
-    completed,
-  };
+  return { total, pending, inProgress, completed};
 }
 
 export { getStats };

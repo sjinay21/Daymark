@@ -16,7 +16,6 @@ export default function HomePage() {
   const { goToDashboard } = useAppNavigation();
   const [checkingAuth, setCheckingAuth] = useState(true);
 
-  // If already logged in, send user straight back to dashboard until they log out
   useEffect(() => {
     async function checkAuthSession() {
       try {
@@ -28,7 +27,7 @@ export default function HomePage() {
           return;
         }
       } catch (error) {
-        // Not logged in or server unreachable; show landing page normally
+
       }
 
       setCheckingAuth(false);

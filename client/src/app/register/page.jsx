@@ -1,27 +1,23 @@
 "use client";
 
 import { useState } from "react";
-// import Image from "next/image";
+
 import Link from "next/link";
-// import { useRouter } from "next/navigation";
+
 import { ROUTES, useAppNavigation } from "@/hooks/useNavigation";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
-// import BrandLogo from "@/components/layout/BrandLogo";
+
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Logo from "@/components/ui/Logo";
-import {
-  showErrorToast,
-  showSuccessToast,
-  TOAST_MESSAGES,
-} from "@/components/ui/Toast";
+import { showErrorToast, showSuccessToast, TOAST_MESSAGES, } from "@/components/ui/Toast";
 import { registerSchema } from "@/components/schema/validation";
-// import { registerUser, saveAuthSession } from "@/services/authService";
+
 import { registerUser } from "@/services/authService";
 
 export default function RegisterPage() {
-  // const router = useRouter();
+
   const { goToLogin } = useAppNavigation();
 
   const [name, setName] = useState("");
@@ -48,11 +44,7 @@ export default function RegisterPage() {
       setMessage("");
       setLoading(true);
 
-      const response = await registerUser({
-        name: name.trim(),
-        email: email.trim(),
-        password,
-      });
+      const response = await registerUser({ name: name.trim(), email: email.trim(), password, });
 
       const result = await response.json().catch(() => ({}));
 
@@ -64,17 +56,11 @@ export default function RegisterPage() {
         return;
       }
 
-      /*
-      if (result.token) {
-        saveAuthSession(result.token, result.user);
-      }
-      */
-
       const successMsg = result.message || TOAST_MESSAGES.REGISTER_SUCCESS;
       setIsSuccess(true);
       setMessage(successMsg);
       showSuccessToast(successMsg);
-      // router.push("/login");
+
       goToLogin();
     } catch (error) {
       if (error.inner) {
@@ -98,33 +84,14 @@ export default function RegisterPage() {
     <div className="flex min-h-screen flex-col justify-center bg-[#CAF0F8]/30 px-4 py-10">
       <div className="mx-auto w-full max-w-md">
         <div className="mb-6 flex justify-center">
-          {/* <BrandLogo href={ROUTES.HOME} /> */}
-          {/*
-          <Link
-            href={ROUTES.HOME}
-            className="inline-flex items-center gap-2.5 font-semibold"
-          >
-            <Image
-              src="/logo.png"
-              alt="Daymark"
-              width={44}
-              height={44}
-              className="h-11 w-11 rounded-md object-contain"
-            />
-            <span className="text-xl font-bold text-[#03045E]">Daymark</span>
-          </Link>
-          */}
+
           <Logo href={ROUTES.HOME} />
         </div>
 
         <div className="rounded-lg border border-[#ADE8F4] bg-white p-6 sm:p-8">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold text-[#03045E]">
-              Create your account
-            </h1>
-            <p className="mt-1 text-sm text-gray-600">
-              Start tracking your daily tasks with Daymark.
-            </p>
+            <h1 className="text-2xl font-bold text-[#03045E]">Create your account</h1>
+            <p className="mt-1 text-sm text-gray-600">Start tracking your daily tasks with Daymark.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -222,9 +189,7 @@ export default function RegisterPage() {
                 </Button>
               </div>
               {errors.confirmPassword && (
-                <p className="mt-1 text-xs text-red-600">
-                  {errors.confirmPassword}
-                </p>
+                <p className="mt-1 text-xs text-red-600">{errors.confirmPassword}</p>
               )}
             </div>
 
@@ -234,21 +199,14 @@ export default function RegisterPage() {
           </form>
 
           {message && (
-            <p
-              className={`mt-4 text-center text-sm ${
-                isSuccess ? "text-green-600" : "text-red-600"
-              }`}
-            >
+            <p className={`mt-4 text-center text-sm ${ isSuccess ? "text-green-600" : "text-red-600" }`}>
               {message}
             </p>
           )}
 
           <p className="mt-6 text-center text-sm text-gray-600">
             Already have an account?{" "}
-            <Link
-              href={ROUTES.LOGIN}
-              className="font-semibold text-[#0077B6] hover:text-[#023E8A]"
-            >
+            <Link href={ROUTES.LOGIN} className="font-semibold text-[#0077B6] hover:text-[#023E8A]">
               Sign in
             </Link>
           </p>

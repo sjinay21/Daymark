@@ -22,22 +22,6 @@ async function getTasks(userId, filters = {}) {
   return tasks;
 }
 
-/*
-// OLD IMPLEMENTATION - Trimmed description on create
-async function createTask(userId, data) {
-  const task = await Task.create({
-    title: data.title.trim(),
-    description: data.description ? data.description.trim() : "",
-    priority: data.priority || "Medium",
-    dueDate: data.dueDate ? new Date(data.dueDate) : null,
-    status: data.status || "Pending",
-    user: userId,
-  });
-
-  return task;
-}
-*/
-// Replaced: store description directly without trimming to preserve formatting
 async function createTask(userId, data) {
   const task = await Task.create({
     title: data.title.trim(),
@@ -63,13 +47,7 @@ async function updateTask(taskId, userId, data) {
   if (data.title !== undefined) {
     task.title = data.title.trim();
   }
-  /*
-  // OLD IMPLEMENTATION - Trimmed description on update
-  if (data.description !== undefined) {
-    task.description = data.description ? data.description.trim() : "";
-  }
-  */
-  // Replaced: preserve original description formatting when updating
+
   if (data.description !== undefined) {
     task.description = data.description;
   }

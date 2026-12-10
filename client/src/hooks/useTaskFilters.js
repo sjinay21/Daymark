@@ -2,14 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-// Manages dashboard search, status, and priority filter state with debounced search
 export function useTaskFilters() {
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [priorityFilter, setPriorityFilter] = useState("All");
 
-  // Delay search updates so typing does not call the API on every keystroke
   useEffect(() => {
     const trimmedSearch = searchQuery.trim();
 
@@ -18,9 +16,7 @@ export function useTaskFilters() {
       return;
     }
 
-    const timer = setTimeout(() => {
-      setDebouncedSearch(trimmedSearch);
-    }, 300);
+    const timer = setTimeout(() => { setDebouncedSearch(trimmedSearch); }, 300);
 
     return () => clearTimeout(timer);
   }, [searchQuery]);

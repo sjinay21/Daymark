@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import ScrollReveal from "@/components/home/ScrollReveal";
-// import { ROUTES } from "@/constants/routes";
+
 import { ROUTES } from "@/hooks/useNavigation";
 
 export default function CallToAction() {
@@ -11,9 +11,7 @@ export default function CallToAction() {
       <ScrollReveal variant="fade">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center">
           <div>
-            <h2 className="text-2xl font-bold text-white">
-              Ready to organize your daily work?
-            </h2>
+            <h2 className="text-2xl font-bold text-white">Ready to organize your daily work?</h2>
             <p className="mt-1.5 text-sm text-[#CAF0F8]">
               Create your Daymark account or preview the task dashboard right
               away.

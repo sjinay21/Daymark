@@ -15,14 +15,10 @@ export default function EmptyState({
         <AssignmentIcon />
       </div>
       <h3 className="text-base font-semibold text-[#03045E]">{title}</h3>
-      <p className="mx-auto mt-1 max-w-md text-sm text-gray-600">
-        {description}
-      </p>
+      <p className="mx-auto mt-1 max-w-md text-sm text-gray-600">{description}</p>
       {actionLabel && onAction && (
         <div className="mt-5">
-          <Button variant="solid" onClick={onAction}>
-            {actionLabel}
-          </Button>
+          <Button variant="solid" onClick={onAction}>{actionLabel}</Button>
         </div>
       )}
     </div>

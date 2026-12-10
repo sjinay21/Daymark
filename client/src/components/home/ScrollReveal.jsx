@@ -4,14 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Fade from "@mui/material/Fade";
 import Grow from "@mui/material/Grow";
 
-// Animates content with Material UI Fade/Grow whenever scrolled into view (up or down)
-export default function ScrollReveal({
-  children,
-  variant = "fade",
-  timeout = 600,
-  delay = 0,
-  className = "",
-}) {
+export default function ScrollReveal({ children, variant = "fade", timeout = 600, delay = 0, className = "", }) {
   const containerRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 

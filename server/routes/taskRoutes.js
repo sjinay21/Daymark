@@ -1,11 +1,7 @@
 import express from "express";
 import * as taskController from "../controllers/taskController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
-import {
-  validateCreateTask,
-  validateUpdateTask,
-  validateTaskId,
-} from "../middleware/validateTask.js";
+import { validateCreateTask, validateUpdateTask, validateTaskId, } from "../middleware/validateTask.js";
 
 const router = express.Router();
 

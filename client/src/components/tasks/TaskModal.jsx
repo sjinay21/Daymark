@@ -10,26 +10,14 @@ import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
 
-export default function TaskModal({
-  isOpen,
-  initialTask = null,
-  loading = false,
-  message = "",
-  onClose,
-  onSubmit,
-}) {
+export default function TaskModal({ isOpen, initialTask = null, loading = false, message = "", onClose, onSubmit, }) {
   const [title, setTitle] = useState(initialTask?.title || "");
-  const [description, setDescription] = useState(
-    initialTask?.description || ""
-  );
-  // const [priority, setPriority] = useState(initialTask?.priority || "Medium");
-  // const [status, setStatus] = useState(initialTask?.status || "Pending");
+  const [description, setDescription] = useState(initialTask?.description || "");
+
   const [priority, setPriority] = useState(initialTask?.priority || "");
   const [status, setStatus] = useState(initialTask?.status || "");
-  // const [dueDate, setDueDate] = useState(initialTask?.dueDate || "");
-  const [dueDate, setDueDate] = useState(
-    toDateInputValue(initialTask?.dueDate)
-  );
+
+  const [dueDate, setDueDate] = useState(toDateInputValue(initialTask?.dueDate));
   const [errors, setErrors] = useState({});
 
   if (!isOpen) {
@@ -44,9 +32,7 @@ export default function TaskModal({
     const formData = { title, description, priority, status, dueDate };
 
     try {
-      const validData = await taskSchema.validate(formData, {
-        abortEarly: false,
-      });
+      const validData = await taskSchema.validate(formData, { abortEarly: false, });
       setErrors({});
       await onSubmit(validData);
     } catch (error) {
@@ -72,27 +58,15 @@ export default function TaskModal({
     >
       <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-md">
         <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4 sm:px-6">
-          <h2
-            id="task-modal-title"
-            className="text-lg font-semibold text-[#03045E]"
-          >
+          <h2 id="task-modal-title" className="text-lg font-semibold text-[#03045E]">
             {isEditMode ? "Edit Task" : "Create New Task"}
           </h2>
-          <Button
-            variant="icon"
-            onClick={onClose}
-            disabled={loading}
-            ariaLabel="Close modal"
-          >
+          <Button variant="icon" onClick={onClose} disabled={loading} ariaLabel="Close modal">
             <CloseIcon fontSize="small" />
           </Button>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-4 px-5 py-5 sm:px-6"
-          noValidate
-        >
+        <form onSubmit={handleSubmit} className="space-y-4 px-5 py-5 sm:px-6" noValidate>
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[#03045E]">
               Task Title <span className="text-red-600">*</span>
@@ -139,11 +113,7 @@ export default function TaskModal({
                 disabled={loading}
               >
                 <option value="">Select priority</option>
-                {TASK_PRIORITIES.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
+                {TASK_PRIORITIES.map((item) => (<option key={item} value={item}> {item} </option>))}
               </Select>
               {errors.priority && (
                 <p className="mt-1 text-xs text-red-600">{errors.priority}</p>
@@ -161,11 +131,7 @@ export default function TaskModal({
                 disabled={loading}
               >
                 <option value="">Select status</option>
-                {TASK_STATUSES.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
+                {TASK_STATUSES.map((item) => (<option key={item} value={item}> {item} </option>))}
               </Select>
               {errors.status && (
                 <p className="mt-1 text-xs text-red-600">{errors.status}</p>
@@ -193,45 +159,11 @@ export default function TaskModal({
             <p className="text-center text-sm text-red-600">{message}</p>
           )}
 
-          {/*
           <div className="flex flex-col-reverse gap-2 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
-            <Button
-              variant="outline"
-              onClick={onClose}
-              disabled={loading}
-              className="w-full sm:w-auto"
-            >
+            <Button variant="cancel" onClick={onClose} disabled={loading} className="w-full sm:w-auto">
               Cancel
             </Button>
-            <Button
-              type="submit"
-              variant="solid"
-              disabled={loading}
-              className="w-full sm:w-auto"
-            >
-              {loading
-                ? "Saving..."
-                : isEditMode
-                  ? "Save Changes"
-                  : "Create Task"}
-            </Button>
-          </div>
-          */}
-          <div className="flex flex-col-reverse gap-2 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
-            <Button
-              variant="cancel"
-              onClick={onClose}
-              disabled={loading}
-              className="w-full sm:w-auto"
-            >
-              Cancel
-            </Button>
-            <Button
-              type="submit"
-              variant="add"
-              disabled={loading}
-              className="w-full sm:w-auto"
-            >
+            <Button type="submit" variant="add" disabled={loading} className="w-full sm:w-auto">
               {loading
                 ? "Saving..."
                 : isEditMode

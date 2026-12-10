@@ -24,8 +24,8 @@ export default function DashboardPage() {
   const [user, setUser] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [tasks, setTasks] = useState([]);
-  const [stats, setStats] = useState({total: 0,pending: 0,inProgress: 0,completed: 0});
-  const {searchQuery,setSearchQuery,debouncedSearch,statusFilter,setStatusFilter,priorityFilter,setPriorityFilter,hasActiveFilters,resetFilters} = useTaskFilters();
+  const [stats, setStats] = useState({ total: 0, pending: 0, inProgress: 0, completed: 0 });
+  const { searchQuery, setSearchQuery, debouncedSearch, statusFilter, setStatusFilter, priorityFilter, setPriorityFilter, hasActiveFilters, resetFilters } = useTaskFilters();
   const [loadingTasks, setLoadingTasks] = useState(true);
   const [submittingTask, setSubmittingTask] = useState(false);
   const [deletingTask, setDeletingTask] = useState(false);
@@ -36,7 +36,6 @@ export default function DashboardPage() {
   const [editingTask, setEditingTask] = useState(null);
   const [taskToDelete, setTaskToDelete] = useState(null);
 
-  // Fetch task counts for the summary cards
   async function fetchStats() {
     try {
       const response = await getDashboardStats();
@@ -53,15 +52,10 @@ export default function DashboardPage() {
     }
   }
 
-  // Fetch tasks from backend using active search and filters
   async function fetchTasks() {
     setLoadingTasks(true);
     try {
-      const response = await getTasks({
-        search: debouncedSearch,
-        status: statusFilter,
-        priority: priorityFilter,
-      });
+      const response = await getTasks({ search: debouncedSearch, status: statusFilter, priority: priorityFilter});
       const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
@@ -76,7 +70,6 @@ export default function DashboardPage() {
     }
   }
 
-  // Restore logged-in user session on initial load
   useEffect(() => {
     async function loadUserSession() {
       try {
@@ -99,7 +92,6 @@ export default function DashboardPage() {
     loadUserSession();
   }, []);
 
-  // Re-fetch tasks whenever user loads or search/filters change
   useEffect(() => {
     if (!user) return;
     fetchTasks();
@@ -126,7 +118,6 @@ export default function DashboardPage() {
     setModalError("");
   }
 
-  // Create a new task or update an existing task, then sync list and stats
   async function handleSaveTask(formData) {
     setSubmittingTask(true);
     setModalError("");
@@ -164,7 +155,6 @@ export default function DashboardPage() {
     }
   }
 
-  // Delete the selected task, then sync list and stats
   async function handleDeleteTask() {
     if (!taskToDelete) return;
     setDeletingTask(true);
@@ -217,18 +207,12 @@ export default function DashboardPage() {
   return (
     <div className="flex min-h-screen flex-col justify-between bg-gray-50">
       <div>
-        <DashboardNavbar
-          user={user}
-          activeRoute={ROUTES.DASHBOARD}
-          onLogout={handleLogout}
-        />
+        <DashboardNavbar user={user} activeRoute={ROUTES.DASHBOARD} onLogout={handleLogout} />
 
         <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
           <div className="flex flex-col gap-3 border-b border-gray-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-xl font-bold text-[#03045E] sm:text-2xl">
-                Task Dashboard
-              </h1>
+              <h1 className="text-xl font-bold text-[#03045E] sm:text-2xl">Task Dashboard</h1>
               <p className="mt-1 text-xs text-gray-600 sm:text-sm">
                 Manage daily tasks, track priorities, and monitor progress.
               </p>
@@ -249,11 +233,7 @@ export default function DashboardPage() {
                 <ErrorOutlinedIcon fontSize="small" />
                 <span>{pageError}</span>
               </div>
-              <Button
-                variant="icon"
-                onClick={() => setPageError("")}
-                ariaLabel="Dismiss error"
-              >
+              <Button variant="icon" onClick={() => setPageError("")} ariaLabel="Dismiss error">
                 <CloseIcon fontSize="small" />
               </Button>
             </div>
@@ -264,12 +244,8 @@ export default function DashboardPage() {
           <section aria-label="Task management" className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-semibold text-[#03045E] sm:text-lg">
-                  Task Overview
-                </h2>
-                <p className="text-xs text-gray-600">
-                  Showing {tasks.length} of {stats.total} tasks
-                </p>
+                <h2 className="text-base font-semibold text-[#03045E] sm:text-lg">Task Overview</h2>
+                <p className="text-xs text-gray-600">Showing {tasks.length} of {stats.total} tasks</p>
               </div>
             </div>
 

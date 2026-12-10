@@ -38,9 +38,7 @@ export default function Features() {
     <section id="features" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
       <ScrollReveal variant="fade">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold text-[#0077B6]">
-            Core Capabilities
-          </p>
+          <p className="text-xs font-semibold text-[#0077B6]">Core Capabilities</p>
           <h2 className="mt-2 text-2xl font-bold text-[#03045E] sm:text-3xl">
             Everything you need for daily task tracking
           </h2>
@@ -55,22 +53,13 @@ export default function Features() {
         {FEATURES.map((feature, index) => {
           const Icon = feature.icon;
           return (
-            <ScrollReveal
-              key={feature.title}
-              variant="grow"
-              delay={index * 80}
-              className="h-full"
-            >
+            <ScrollReveal key={feature.title} variant="grow" delay={index * 80} className="h-full">
               <div className="h-full rounded-lg border border-gray-200 bg-white p-6">
                 <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-md bg-[#CAF0F8] text-[#0077B6]">
                   <Icon fontSize="small" />
                 </div>
-                <h3 className="text-base font-semibold text-[#03045E]">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 text-sm text-gray-600">
-                  {feature.description}
-                </p>
+                <h3 className="text-base font-semibold text-[#03045E]">{feature.title}</h3>
+                <p className="mt-2 text-sm text-gray-600">{feature.description}</p>
               </div>
             </ScrollReveal>
           );

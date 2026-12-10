@@ -30,52 +30,17 @@ export default function ConfirmDialog({
             <WarningAmberIcon fontSize="small" />
           </div>
           <div>
-            <h3
-              id="confirm-dialog-title"
-              className="text-base font-semibold text-[#03045E]"
-            >
-              {title}
-            </h3>
+            <h3 id="confirm-dialog-title" className="text-base font-semibold text-[#03045E]">{title}</h3>
             <p className="mt-1 text-sm text-gray-600">{message}</p>
           </div>
         </div>
 
-        {/*
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
-          <Button
-            variant="outline"
-            onClick={onCancel}
-            disabled={loading}
-            className="w-full sm:w-auto"
-          >
+          <Button variant="cancel" onClick={onCancel} disabled={loading} className="w-full sm:w-auto">
             Cancel
           </Button>
-          <Button
-            variant="danger"
-            onClick={onConfirm}
-            disabled={loading}
-            className="w-full sm:w-auto"
-          >
-            {loading ? "Deleting..." : confirmLabel}
-          </Button>
-        </div>
-        */}
-        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
-          <Button
-            variant="cancel"
-            onClick={onCancel}
-            disabled={loading}
-            className="w-full sm:w-auto"
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="danger"
-            onClick={onConfirm}
-            disabled={loading}
-            className="w-full sm:w-auto"
-          >
-            {/* {loading ? "Deleting..." : confirmLabel} */}
+          <Button variant="danger" onClick={onConfirm} disabled={loading} className="w-full sm:w-auto">
+
             {loading ? loadingLabel : confirmLabel}
           </Button>
         </div>

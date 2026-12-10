@@ -27,18 +27,14 @@ async function register(userData) {
 
 async function login(email, password) {
   const normalizedEmail = email.trim().toLowerCase();
-  const user = await User.findOne({ email: normalizedEmail }).select(
-    "+password"
-  );
+  const user = await User.findOne({ email: normalizedEmail }).select("+password");
   if (!user || !(await bcrypt.compare(password, user.password))) {
     const error = new Error("Invalid email or password");
     error.statusCode = 401;
     throw error;
   }
   const payload = { id: user.id, name: user.name };
-  const token = jwt.sign(payload, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || "7d",
-  });
+  const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || "7d"});
   return {
     token,
     user: {
@@ -94,9 +90,7 @@ async function updatePassword(userId, currentPassword, newPassword) {
     throw error;
   }
   if (currentPassword === newPassword) {
-    const error = new Error(
-      "New password must be different from current password"
-    );
+    const error = new Error("New password must be different from current password");
     error.statusCode = 400;
     throw error;
   }

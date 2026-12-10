@@ -3,11 +3,6 @@ import { apiRequest } from "@/services/apiClient";
 export async function getTasks(filters = {}) {
   const params = new URLSearchParams();
 
-  /*
-  if (filters.search) {
-    params.set("search", filters.search);
-  }
-  */
   if (filters.search && filters.search.trim()) {
     params.set("search", filters.search.trim());
   }
@@ -24,25 +19,13 @@ export async function getTasks(filters = {}) {
 }
 
 export async function createTask(taskData) {
-  return apiRequest("/tasks", {
-    method: "POST",
-    body: JSON.stringify(taskData),
-  });
+  return apiRequest("/tasks", { method: "POST", body: JSON.stringify(taskData), });
 }
 
 export async function updateTask(taskId, taskData) {
-  return apiRequest(`/tasks/${taskId}`, {
-    method: "PUT",
-    body: JSON.stringify(taskData),
-  });
+  return apiRequest(`/tasks/${taskId}`, { method: "PUT", body: JSON.stringify(taskData), });
 }
 
-export async function deleteTask(taskId) {
-  return apiRequest(`/tasks/${taskId}`, {
-    method: "DELETE",
-  });
-}
+export async function deleteTask(taskId) { return apiRequest(`/tasks/${taskId}`, { method: "DELETE" }); }
 
-export async function getDashboardStats() {
-  return apiRequest("/dashboard/stats", { method: "GET" });
-}
+export async function getDashboardStats() { return apiRequest("/dashboard/stats", { method: "GET" }); }

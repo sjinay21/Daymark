@@ -3,10 +3,7 @@
 import CircularProgress from "@mui/material/CircularProgress";
 import Skeleton from "@mui/material/Skeleton";
 
-export default function Loader({
-  message = "Loading...",
-  variant = "spinner",
-}) {
+export default function Loader({ message = "Loading...", variant = "spinner", }) {
   if (variant === "skeleton") {
     return (
       <div
