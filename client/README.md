@@ -46,8 +46,7 @@ client/
     │   └── ui/                # Badge, Button, ConfirmDialog, EmptyState, Input, Loader, Logo, Select, Textarea, Toast
     ├── constants/             # Task priorities and statuses
     ├── hooks/                 # useNavigation, useTaskFilters
-    ├── lib/                   # Date formatting utilities
-    └── services/              # apiClient, authService, taskService (HTTP-only cookie fetch API)
+    └── lib/                   # Date formatting utilities and backend API helpers (api.js)
 ```
 
 ---

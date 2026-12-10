@@ -6,6 +6,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import DashboardNavbar from "@/components/layout/DashboardNavbar";
 import Footer from "@/components/layout/Footer";
 import StatsCards from "@/components/dashboard/StatsCards";
+import PriorityOverview from "@/components/dashboard/PriorityOverview";
 import TaskFilters from "@/components/tasks/TaskFilters";
 import TaskList from "@/components/tasks/TaskList";
 import TaskModal from "@/components/tasks/TaskModal";
@@ -16,17 +17,17 @@ import Button from "@/components/ui/Button";
 import { showDeleteToast, showErrorToast, showSuccessToast, TOAST_MESSAGES} from "@/components/ui/Toast";
 import { ROUTES, useAppNavigation } from "@/hooks/useNavigation";
 import { useTaskFilters } from "@/hooks/useTaskFilters";
-import { getCurrentUser, logoutUser } from "@/services/authService";
-import { getTasks, createTask, updateTask, deleteTask, getDashboardStats} from "@/services/taskService";
+import { getCurrentUser, logoutUser, getTasks, createTask, updateTask, deleteTask, getDashboardStats } from "@/lib/api";
 
 export default function DashboardPage() {
   const { goToLogin } = useAppNavigation();
   const [user, setUser] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [tasks, setTasks] = useState([]);
-  const [stats, setStats] = useState({ total: 0, pending: 0, inProgress: 0, completed: 0 });
+  const [stats, setStats] = useState({ total: 0, pending: 0, inProgress: 0, completed: 0, high: 0, medium: 0, low: 0 });
   const { searchQuery, setSearchQuery, debouncedSearch, statusFilter, setStatusFilter, priorityFilter, setPriorityFilter, hasActiveFilters, resetFilters } = useTaskFilters();
   const [loadingTasks, setLoadingTasks] = useState(true);
+  const [loadingStats, setLoadingStats] = useState(true);
   const [submittingTask, setSubmittingTask] = useState(false);
   const [deletingTask, setDeletingTask] = useState(false);
   const [pageError, setPageError] = useState("");
@@ -37,6 +38,7 @@ export default function DashboardPage() {
   const [taskToDelete, setTaskToDelete] = useState(null);
 
   async function fetchStats() {
+    setLoadingStats(true);
     try {
       const response = await getDashboardStats();
       const result = await response.json().catch(() => ({}));
@@ -49,6 +51,8 @@ export default function DashboardPage() {
       }
     } catch (error) {
       setPageError("Unable to load dashboard statistics.");
+    } finally {
+      setLoadingStats(false);
     }
   }
 
@@ -239,7 +243,9 @@ export default function DashboardPage() {
             </div>
           )}
 
-          <StatsCards stats={stats} />
+          <StatsCards stats={stats} loading={loadingStats} />
+
+          <PriorityOverview stats={stats} loading={loadingStats} />
 
           <section aria-label="Task management" className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">

@@ -18,12 +18,7 @@ import {
 } from "@/components/schema/validation";
 import { ROUTES, useAppNavigation } from "@/hooks/useNavigation";
 
-import {
-  getCurrentUser,
-  logoutUser as logoutUserRequest,
-  updateProfile,
-  updatePassword,
-} from "@/services/authService";
+import { getCurrentUser, logoutUser as logoutUserRequest, updateProfile, updatePassword } from "@/lib/api";
 
 export default function SettingsPage() {
   const { goToLogin } = useAppNavigation();

@@ -10,7 +10,7 @@ import Button from "@/components/ui/Button";
 
 import Loader from "@/components/ui/Loader";
 import { ROUTES, useAppNavigation } from "@/hooks/useNavigation";
-import { getCurrentUser } from "@/services/authService";
+import { getCurrentUser } from "@/lib/api";
 
 export default function NotFoundPage() {
   const { goToDashboard, goToHome } = useAppNavigation();

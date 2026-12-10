@@ -10,7 +10,7 @@ import CallToAction from "@/components/home/CallToAction";
 import Footer from "@/components/layout/Footer";
 import Loader from "@/components/ui/Loader";
 import { useAppNavigation } from "@/hooks/useNavigation";
-import { getCurrentUser } from "@/services/authService";
+import { getCurrentUser } from "@/lib/api";
 
 export default function HomePage() {
   const { goToDashboard } = useAppNavigation();

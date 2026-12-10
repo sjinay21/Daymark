@@ -14,7 +14,7 @@ import Logo from "@/components/ui/Logo";
 import { showErrorToast, showSuccessToast, TOAST_MESSAGES, } from "@/components/ui/Toast";
 import { loginSchema } from "@/components/schema/validation";
 
-import { loginUser } from "@/services/authService";
+import { loginUser } from "@/lib/api";
 
 export default function LoginPage() {
 

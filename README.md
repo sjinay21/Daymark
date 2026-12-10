@@ -52,8 +52,7 @@ Daymark/
 │       ├── components/         # Reusable UI, layout, home, dashboard, task components & Yup schemas
 │       ├── constants/          # Task priorities and statuses
 │       ├── hooks/              # useNavigation, useTaskFilters
-│       ├── lib/                # Date formatting helpers
-│       └── services/           # apiClient, authService, taskService
+│       ├── lib/                # Date helpers and backend API client (api.js)
 ├── server/                     # Express + MongoDB backend (MVC + Service Layer)
 │   ├── config/                 # MongoDB connection
 │   ├── controllers/            # Auth, Task, Dashboard request handlers

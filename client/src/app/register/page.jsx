@@ -14,7 +14,7 @@ import Logo from "@/components/ui/Logo";
 import { showErrorToast, showSuccessToast, TOAST_MESSAGES, } from "@/components/ui/Toast";
 import { registerSchema } from "@/components/schema/validation";
 
-import { registerUser } from "@/services/authService";
+import { registerUser } from "@/lib/api";
 
 export default function RegisterPage() {
 

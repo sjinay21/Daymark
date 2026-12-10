@@ -4,8 +4,9 @@ import ListAltIcon from "@mui/icons-material/ListAlt";
 import PendingActionsIcon from "@mui/icons-material/PendingActions";
 import AutorenewIcon from "@mui/icons-material/Autorenew";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import Skeleton from "@mui/material/Skeleton";
 
-export default function StatsCards({ stats }) {
+export default function StatsCards({ stats, loading = false }) {
   const safeStats = stats || { total: 0, pending: 0, inProgress: 0, completed: 0};
 
   const cards = [
@@ -52,7 +53,11 @@ export default function StatsCards({ stats }) {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold text-gray-500">{card.label}</p>
-                  <p className="mt-2 text-3xl font-bold text-[#03045E]">{card.value}</p>
+                  {loading ? (
+                    <Skeleton variant="text" width={40} height={36} />
+                  ) : (
+                    <p className="mt-2 text-3xl font-bold text-[#03045E]">{card.value}</p>
+                  )}
                 </div>
                 <div className={`flex h-11 w-11 items-center justify-center rounded-md ${card.iconBox}`}>
                   <Icon />
