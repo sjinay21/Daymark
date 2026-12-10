@@ -1,5 +1,5 @@
 // import { API_BASE_URL } from "@/constants/env";
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+// const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 /*
 export const TOKEN_KEY = "daymark_token";
@@ -14,7 +14,8 @@ export function getAuthToken() {
 
 export async function apiRequest(endpoint, options = {}) {
   // const url = `${API_BASE_URL}${endpoint}`;
-  const url = `${API_URL}${endpoint}`;
+  // const url = `${API_URL}${endpoint}`;
+  const url = `/api${endpoint}`;
   // const token = getAuthToken();
 
   const headers = {
