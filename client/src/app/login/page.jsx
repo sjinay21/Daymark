@@ -100,7 +100,7 @@ export default function LoginPage() {
               <Input
                 type="email"
                 variant="primary"
-                placeholder="aarav@example.com"
+                placeholder="aarav@gmail.com"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 disabled={loading}

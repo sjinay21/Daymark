@@ -13,7 +13,7 @@ export const loginSchema = Yup.object({
 export const registerSchema = Yup.object({
   name: Yup.string()
     .trim()
-    .min(2, "Name must be at least 2 characters")
+    .min(3, "Name must be at least 3 characters")
     .max(60, "Name cannot exceed 60 characters")
     .required("Name is required"),
   email: Yup.string()
