@@ -88,7 +88,7 @@ export default function Sidebar({ user, activeStatus = "All", onSelectStatus, on
   return (
     <>
       <aside className="hidden lg:block lg:min-h-screen lg:w-64">
-        <div className="sticky top-0 h-screen">{sidebarContent}</div>
+        <div className="h-screen">{sidebarContent}</div>
       </aside>
 
       {isOpen && (

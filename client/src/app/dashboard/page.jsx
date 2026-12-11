@@ -4,7 +4,7 @@ import AddIcon from "@mui/icons-material/Add";
 import ErrorOutlinedIcon from "@mui/icons-material/ErrorOutlined";
 import CloseIcon from "@mui/icons-material/Close";
 import DashboardNavbar from "@/components/layout/DashboardNavbar";
-import Footer from "@/components/layout/Footer";
+import DashboardFooter from "@/components/layout/DashboardFooter";
 import StatsCards from "@/components/dashboard/StatsCards";
 import PriorityOverview from "@/components/dashboard/PriorityOverview";
 import TaskFilters from "@/components/tasks/TaskFilters";
@@ -213,7 +213,7 @@ export default function DashboardPage() {
       <div>
         <DashboardNavbar user={user} activeRoute={ROUTES.DASHBOARD} onLogout={handleLogout} />
 
-        <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
+        <main className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6">
           <div className="flex flex-col gap-3 border-b border-gray-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-xl font-bold text-[#03045E] sm:text-2xl">Task Dashboard</h1>
@@ -294,7 +294,7 @@ export default function DashboardPage() {
         </main>
       </div>
 
-      <Footer />
+      <DashboardFooter />
 
       {isTaskModalOpen && (
         <TaskModal

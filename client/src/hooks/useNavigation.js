@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 
 export const ROUTES = {
   HOME: "/",
+  ABOUT: "/about",
+  GUIDE: "/guide",
   LOGIN: "/login",
   REGISTER: "/register",
   DASHBOARD: "/dashboard",
@@ -15,6 +17,8 @@ export const useAppNavigation = () => {
 
   return {
     goToHome: () => router.push(ROUTES.HOME),
+    goToAbout: () => router.push(ROUTES.ABOUT),
+    goToGuide: () => router.push(ROUTES.GUIDE),
     goToLogin: () => router.push(ROUTES.LOGIN),
     goToRegister: () => router.push(ROUTES.REGISTER),
     goToDashboard: () => router.push(ROUTES.DASHBOARD),

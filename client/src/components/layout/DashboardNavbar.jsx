@@ -30,7 +30,7 @@ export default function DashboardNavbar({ user, activeRoute = ROUTES.DASHBOARD, 
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-[#ADE8F4] bg-white">
+      <header className="border-b border-[#ADE8F4] bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <div className="flex items-center gap-6">
 

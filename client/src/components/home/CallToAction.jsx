@@ -13,8 +13,8 @@ export default function CallToAction() {
           <div>
             <h2 className="text-2xl font-bold text-white">Ready to organize your daily work?</h2>
             <p className="mt-1.5 text-sm text-[#CAF0F8]">
-              Create your Daymark account or preview the task dashboard right
-              away.
+              Create your Daymark account or sign in to manage your daily tasks
+              right away.
             </p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">

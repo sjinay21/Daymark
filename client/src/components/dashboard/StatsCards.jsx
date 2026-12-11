@@ -7,36 +7,32 @@ import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import Skeleton from "@mui/material/Skeleton";
 
 export default function StatsCards({ stats, loading = false }) {
-  const safeStats = stats || { total: 0, pending: 0, inProgress: 0, completed: 0};
+  const safeStats = stats || { total: 0, pending: 0, inProgress: 0, completed: 0 };
 
   const cards = [
     {
       label: "Total Tasks",
       value: safeStats.total,
       icon: ListAltIcon,
-      iconBox: "bg-[#CAF0F8] text-[#023E8A]",
-      borderAccent: "border-t-[#0077B6]",
+      iconBox: "bg-[#023E8A] text-white",
     },
     {
       label: "Pending Tasks",
       value: safeStats.pending,
       icon: PendingActionsIcon,
-      iconBox: "bg-orange-50 text-orange-700",
-      borderAccent: "border-t-orange-500",
+      iconBox: "bg-orange-600 text-white",
     },
     {
       label: "In Progress Tasks",
       value: safeStats.inProgress,
       icon: AutorenewIcon,
-      iconBox: "bg-[#ADE8F4] text-[#0077B6]",
-      borderAccent: "border-t-[#00B4D8]",
+      iconBox: "bg-[#0077B6] text-white",
     },
     {
       label: "Completed Tasks",
       value: safeStats.completed,
       icon: CheckCircleOutlinedIcon,
-      iconBox: "bg-green-50 text-green-700",
-      borderAccent: "border-t-green-600",
+      iconBox: "bg-green-600 text-white",
     },
   ];
 
@@ -46,20 +42,17 @@ export default function StatsCards({ stats, loading = false }) {
         {cards.map((card) => {
           const Icon = card.icon;
           return (
-            <div
-              key={card.label}
-              className={`rounded-lg border border-gray-200 border-t-4 ${card.borderAccent} bg-white p-5`}
-            >
-              <div className="flex items-center justify-between">
+            <div key={card.label} className="rounded-lg border border-gray-200 bg-white p-5">
+              <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold text-gray-500">{card.label}</p>
+                  <p className="text-sm font-semibold text-gray-500">{card.label}</p>
                   {loading ? (
-                    <Skeleton variant="text" width={40} height={36} />
+                    <Skeleton variant="text" width={42} height={38} />
                   ) : (
                     <p className="mt-2 text-3xl font-bold text-[#03045E]">{card.value}</p>
                   )}
                 </div>
-                <div className={`flex h-11 w-11 items-center justify-center rounded-md ${card.iconBox}`}>
+                <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md ${card.iconBox}`}>
                   <Icon />
                 </div>
               </div>

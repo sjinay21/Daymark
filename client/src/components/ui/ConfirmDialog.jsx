@@ -26,7 +26,7 @@ export default function ConfirmDialog({
     >
       <div className="w-full max-w-md rounded-lg border border-gray-200 bg-white p-6 shadow-md">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-red-600 text-white">
             <WarningAmberIcon fontSize="small" />
           </div>
           <div>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import DashboardNavbar from "@/components/layout/DashboardNavbar";
-import Footer from "@/components/layout/Footer";
+import DashboardFooter from "@/components/layout/DashboardFooter";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 
@@ -460,7 +460,7 @@ export default function SettingsPage() {
         </main>
       </div>
 
-      <Footer />
+      <DashboardFooter />
     </div>
   );
 }

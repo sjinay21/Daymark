@@ -8,57 +8,55 @@ import Skeleton from "@mui/material/Skeleton";
 export default function PriorityOverview({ stats, loading = false }) {
   const safeStats = stats || { high: 0, medium: 0, low: 0 };
 
-  const cards = [
+  const items = [
     {
       label: "High Priority",
       value: safeStats.high ?? 0,
       icon: PriorityHighIcon,
-      iconBox: "bg-red-50 text-red-700",
-      borderAccent: "border-t-red-600",
+      iconBox: "bg-red-600 text-white",
     },
     {
       label: "Medium Priority",
       value: safeStats.medium ?? 0,
       icon: DragHandleIcon,
-      iconBox: "bg-yellow-50 text-yellow-700",
-      borderAccent: "border-t-yellow-500",
+      iconBox: "bg-yellow-600 text-white",
     },
     {
       label: "Low Priority",
       value: safeStats.low ?? 0,
       icon: ArrowDownwardIcon,
-      iconBox: "bg-gray-100 text-gray-700",
-      borderAccent: "border-t-gray-500",
+      iconBox: "bg-gray-600 text-white",
     },
   ];
 
   return (
-    <section aria-label="Priority overview" className="space-y-3">
-      <h2 className="text-base font-semibold text-[#03045E] sm:text-lg">Priority Overview</h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {cards.map((card) => {
-          const Icon = card.icon;
-          return (
-            <div
-              key={card.label}
-              className={`rounded-lg border border-gray-200 border-t-4 ${card.borderAccent} bg-white p-5`}
-            >
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-gray-500">{card.label}</p>
-                  {loading ? (
-                    <Skeleton variant="text" width={40} height={36} />
-                  ) : (
-                    <p className="mt-2 text-3xl font-bold text-[#03045E]">{card.value}</p>
-                  )}
+    <section aria-label="Priority overview" className="rounded-lg border border-gray-200 bg-white px-4 py-3.5 sm:px-5">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <h2 className="text-base font-semibold text-[#03045E]">Priority Overview</h2>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4">
+          {items.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.label}
+                className="flex items-center justify-between gap-5 rounded-md border border-gray-200 bg-gray-50 px-4 py-2.5"
+              >
+                <div className="flex items-center gap-3">
+                  <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${item.iconBox}`}>
+                    <Icon fontSize="small" />
+                  </div>
+                  <span className="text-sm font-medium text-gray-700">{item.label}</span>
                 </div>
-                <div className={`flex h-11 w-11 items-center justify-center rounded-md ${card.iconBox}`}>
-                  <Icon />
-                </div>
+                {loading ? (
+                  <Skeleton variant="text" width={28} height={28} />
+                ) : (
+                  <span className="text-xl font-bold text-[#03045E]">{item.value}</span>
+                )}
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

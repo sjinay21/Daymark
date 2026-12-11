@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-
 import Logo from "@/components/ui/Logo";
-
 import { ROUTES } from "@/hooks/useNavigation";
 
 export default function Footer() {
@@ -12,7 +10,6 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
           <div>
-
             <Logo href={ROUTES.HOME} />
             <p className="mt-3 text-sm text-gray-600">
               Task &amp; Daily Work Tracker for organizing personal tasks,
@@ -21,16 +18,16 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-[#03045E]">Product</h3>
+            <h3 className="text-sm font-semibold text-[#03045E]">Explore</h3>
             <ul className="mt-3 space-y-2.5 text-sm text-gray-600">
               <li>
-                <a href="#features" className="hover:text-[#0077B6]">Features</a>
+                <Link href={ROUTES.HOME} className="hover:text-[#0077B6]">Home</Link>
               </li>
               <li>
-                <a href="#task-guide" className="hover:text-[#0077B6]">Task Guide</a>
+                <Link href={ROUTES.ABOUT} className="hover:text-[#0077B6]">About</Link>
               </li>
               <li>
-                <a href="#how-it-works" className="hover:text-[#0077B6]">How It Works</a>
+                <Link href={ROUTES.GUIDE} className="hover:text-[#0077B6]">Guide</Link>
               </li>
             </ul>
           </div>
@@ -61,8 +58,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-gray-200 pt-6 text-xs text-gray-500">
-          &copy; {new Date().getFullYear()} Daymark. Task &amp; Daily Work
-          Tracker.
+          &copy; {new Date().getFullYear()} Daymark. Task &amp; Daily Work Tracker.
         </div>
       </div>
     </footer>

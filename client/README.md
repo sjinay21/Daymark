@@ -20,6 +20,8 @@ This directory contains the **Next.js (App Router)** frontend for the Daymark Ta
 | Route | Purpose |
 |---|---|
 | `/` | Landing page (redirects logged-in users to `/dashboard`) |
+| `/about` | Overview of Daymark and its design principles |
+| `/guide` | Step-by-step usage guide for tasks, priorities, and statuses |
 | `/login` | User sign-in page |
 | `/register` | User registration page |
 | `/dashboard` | Protected task dashboard, stats, search/filters, and task CRUD |

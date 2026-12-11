@@ -25,7 +25,7 @@ export default function TaskList({ tasks, onEdit, onDelete }) {
           </thead>
           <tbody className="divide-y divide-gray-200 text-sm">
             {tasks.map((task) => (
-              <tr key={task.id} className="hover:bg-[#CAF0F8]/20">
+              <tr key={task.id}>
                 <td className="max-w-md px-4 py-3.5 align-top">
                   <p className="font-semibold text-[#03045E]">{task.title}</p>
                   {task.description && (

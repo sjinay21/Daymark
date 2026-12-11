@@ -25,56 +25,64 @@ export default function TaskGuide() {
 
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
           <ScrollReveal variant="grow" delay={0} className="h-full">
-            <div className="h-full rounded-lg border border-[#ADE8F4] bg-white p-6">
-              <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#CAF0F8] text-[#0077B6]">
-                <LabelOutlinedIcon fontSize="small" />
+            <div className="flex h-full flex-col justify-between rounded-lg border border-[#ADE8F4] bg-white p-6">
+              <div>
+                <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#CAF0F8] text-[#0077B6]">
+                  <LabelOutlinedIcon fontSize="small" />
+                </div>
+                <h3 className="text-base font-semibold text-[#03045E]">Priority Levels</h3>
+                <p className="mt-2 text-sm text-gray-600">
+                  Mark every task as Low, Medium, or High priority so urgent work
+                  always stands out first.
+                </p>
               </div>
-              <h3 className="text-base font-semibold text-[#03045E]">Priority Levels</h3>
-              <p className="mt-2 text-sm text-gray-600">
-                Mark every task as Low, Medium, or High priority so urgent work
-                always stands out first.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Badge variant="Low">Low</Badge>
-                <Badge variant="Medium">Medium</Badge>
-                <Badge variant="High">High</Badge>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Badge variant="guideLow">Low</Badge>
+                <Badge variant="guideMedium">Medium</Badge>
+                <Badge variant="guideHigh">High</Badge>
               </div>
             </div>
           </ScrollReveal>
 
           <ScrollReveal variant="grow" delay={80} className="h-full">
-            <div className="h-full rounded-lg border border-[#ADE8F4] bg-white p-6">
-              <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#CAF0F8] text-[#0077B6]">
-                <CalendarTodayIcon fontSize="small" />
+            <div className="flex h-full flex-col justify-between rounded-lg border border-[#ADE8F4] bg-white p-6">
+              <div>
+                <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#CAF0F8] text-[#0077B6]">
+                  <CalendarTodayIcon fontSize="small" />
+                </div>
+                <h3 className="text-base font-semibold text-[#03045E]">Progress Stages &amp; Due Dates</h3>
+                <p className="mt-2 text-sm text-gray-600">
+                  Set target due dates and move tasks smoothly from Pending to In
+                  Progress and Completed.
+                </p>
               </div>
-              <h3 className="text-base font-semibold text-[#03045E]">Progress Stages &amp; Due Dates</h3>
-              <p className="mt-2 text-sm text-gray-600">
-                Set target due dates and move tasks smoothly from Pending to In
-                Progress and Completed.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Badge variant="Pending">Pending</Badge>
-                <Badge variant="In Progress">In Progress</Badge>
-                <Badge variant="Completed">Completed</Badge>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Badge variant="guidePending">Pending</Badge>
+                <Badge variant="guideInProgress">In Progress</Badge>
+                <Badge variant="guideCompleted">Completed</Badge>
               </div>
             </div>
           </ScrollReveal>
 
           <ScrollReveal variant="grow" delay={160} className="h-full">
-            <div className="h-full rounded-lg border border-[#ADE8F4] bg-white p-6">
-              <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#CAF0F8] text-[#0077B6]">
-                <FilterListIcon fontSize="small" />
+            <div className="flex h-full flex-col justify-between rounded-lg border border-[#ADE8F4] bg-white p-6">
+              <div>
+                <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#CAF0F8] text-[#0077B6]">
+                  <FilterListIcon fontSize="small" />
+                </div>
+                <h3 className="text-base font-semibold text-[#03045E]">
+                  Instant Title Search &amp; Filters
+                </h3>
+                <p className="mt-2 text-sm text-gray-600">
+                  Search tasks by title or narrow down your list by status and
+                  priority whenever your workload grows.
+                </p>
               </div>
-              <h3 className="text-base font-semibold text-[#03045E]">
-                Instant Title Search &amp; Filters
-              </h3>
-              <p className="mt-2 text-sm text-gray-600">
-                Search tasks by title or narrow down your list by status and
-                priority whenever your workload grows.
-              </p>
-              <p className="mt-4 text-xs font-medium text-[#0077B6]">
-                Create &bull; Edit &bull; Delete with confirmation
-              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Badge variant="guideCompleted">Create</Badge>
+                <Badge variant="guideInProgress">Edit</Badge>
+                <Badge variant="guideHigh">Delete</Badge>
+              </div>
             </div>
           </ScrollReveal>
         </div>
