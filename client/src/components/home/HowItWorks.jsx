@@ -29,8 +29,7 @@ export default function HowItWorks() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <ScrollReveal variant="fade">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#0077B6]">How It Works</p>
-            <h2 className="mt-2 text-2xl font-bold text-[#03045E] sm:text-3xl">
+            <h2 className="text-2xl font-bold text-[#03045E] sm:text-3xl">
               Simple three-step daily workflow
             </h2>
           </div>

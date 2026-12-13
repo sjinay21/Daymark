@@ -12,8 +12,7 @@ export default function TaskGuide() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <ScrollReveal variant="fade">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#0077B6]">Task Management Functionality</p>
-            <h2 className="mt-2 text-2xl font-bold text-[#03045E] sm:text-3xl">
+            <h2 className="text-2xl font-bold text-[#03045E] sm:text-3xl">
               Stay organized with clear status and priority structure
             </h2>
             <p className="mt-2 text-sm text-gray-600 sm:text-base">
