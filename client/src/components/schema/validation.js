@@ -51,12 +51,12 @@ export const taskSchema = Yup.object({
 export const updateNameSchema = Yup.object({
   name: Yup.string()
     .trim()
-    .min(2, "Name must be at least 2 characters")
+    .min(3, "Name must be at least 3 characters")
     .max(60, "Name cannot exceed 60 characters")
     .required("Name is required"),
 });
 
-export const updateEmailSchema = Yup.object({ email: Yup.string() .trim() .email("Invalid email address") .required("Email is required")});
+export const updateEmailSchema = Yup.object({ email: Yup.string().trim().email("Invalid email address").required("Email is required") });
 
 export const updatePasswordSchema = Yup.object({
   currentPassword: Yup.string()
